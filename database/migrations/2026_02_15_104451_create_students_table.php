@@ -10,16 +10,13 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    { 
-        schema::create('students_table', function(Blueprint $table) {
-
-    
-        $table->id();
-        $table->string ('name');
-        $table->integer('age');
-        $table->timestamps();
-        //
-    });
+    {
+        Schema::create('students', function (Blueprint $table) {
+            $table->id();
+            $table->string('email');
+            $table->string('name');
+            $table->timestamps();
+        });
     }
 
     /**
@@ -27,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('students');
     }
 };
